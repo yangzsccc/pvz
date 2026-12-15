@@ -1,0 +1,26 @@
+{
+  "name": "植物大战僵尸 · 专属花园版",
+  "short_name": "植物大战僵尸",
+  "description": "零广告、零内购的经典横屏植物大战僵尸，含 10 关冒险、无尽生存与全家猫狗专属彩蛋。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#3A7426",
+  "theme_color": "#5B3216",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

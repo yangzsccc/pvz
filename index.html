@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="植物大战僵尸" />
+  <meta name="theme-color" content="#5B3216" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>植物大战僵尸 · 专属花园版</title>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.png" />
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <!-- Authored Cartoon SVG Icons for All 10 Plants & HUD Controls -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
+    <defs>
+      <symbol id="ico-sun" viewBox="0 0 36 36">
+        <circle cx="18" cy="18" r="14" fill="#FACC15" stroke="#92400E" stroke-width="2.4"/>
+        <circle cx="18" cy="18" r="9" fill="#FEF08A"/>
+      </symbol>
+
+      <symbol id="ico-sunflower" viewBox="0 0 40 40">
+        <circle cx="20" cy="18" r="12" fill="#FACC15" stroke="#24160A" stroke-width="2.2"/>
+        <circle cx="20" cy="18" r="7.5" fill="#92400E" stroke="#24160A" stroke-width="2"/>
+        <circle cx="17.5" cy="16.5" r="1.4" fill="#24160A"/>
+        <circle cx="22.5" cy="16.5" r="1.4" fill="#24160A"/>
+        <path d="M16.8 20 Q20 22.8 23.2 20" fill="none" stroke="#24160A" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M20 30 V36" stroke="#16A34A" stroke-width="3.5" stroke-linecap="round"/>
+      </symbol>
+
+      <symbol id="ico-peashooter" viewBox="0 0 40 40">
+        <path d="M18 35 V24" stroke="#16A34A" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="18" cy="35" rx="9" ry="3.5" fill="#22C55E" stroke="#24160A" stroke-width="2"/>
+        <circle cx="17" cy="16" r="10" fill="#4ADE80" stroke="#24160A" stroke-width="2.2"/>
+        <rect x="23" y="10" width="11" height="11" rx="4" fill="#4ADE80" stroke="#24160A" stroke-width="2.2"/>
+        <ellipse cx="33" cy="15.5" rx="2.3" ry="4.2" fill="#14532D"/>
+        <circle cx="20" cy="13.5" r="2.2" fill="#24160A"/>
+      </symbol>
+
+      <symbol id="ico-cherry_bomb" viewBox="0 0 40 40">
+        <path d="M13 22 Q18 6 22 6 Q26 6 28 24" fill="none" stroke="#15803D" stroke-width="3"/>
+        <circle cx="13" cy="26" r="9" fill="#DC2626" stroke="#24160A" stroke-width="2.2"/>
+        <circle cx="27" cy="27" r="8.5" fill="#EF4444" stroke="#24160A" stroke-width="2.2"/>
+        <path d="M9 23 L17 24 M23 24 L31 25" stroke="#24160A" stroke-width="2.2"/>
+      </symbol>
+
+      <symbol id="ico-wallnut" viewBox="0 0 40 40">
+        <ellipse cx="20" cy="21" rx="13" ry="15" fill="#B7793E" stroke="#24160A" stroke-width="2.4"/>
+        <circle cx="15.5" cy="17" r="3" fill="#FFF" stroke="#24160A" stroke-width="1.6"/>
+        <circle cx="24.5" cy="17" r="3" fill="#FFF" stroke="#24160A" stroke-width="1.6"/>
+        <circle cx="16" cy="17" r="1.3" fill="#24160A"/>
+        <circle cx="25" cy="17" r="1.3" fill="#24160A"/>
+        <path d="M16 25 Q20 28 24 25" fill="none" stroke="#24160A" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+
+      <symbol id="ico-potato_mine" viewBox="0 0 40 40">
+        <ellipse cx="20" cy="26" rx="13" ry="9" fill="#D9A76A" stroke="#24160A" stroke-width="2.3"/>
+        <line x1="20" y1="17" x2="20" y2="9" stroke="#24160A" stroke-width="2.4"/>
+        <circle cx="20" cy="8" r="4.2" fill="#EF4444" stroke="#24160A" stroke-width="2"/>
+        <circle cx="15.5" cy="25" r="2" fill="#24160A"/>
+        <circle cx="24.5" cy="25" r="2" fill="#24160A"/>
+      </symbol>
+
+      <symbol id="ico-snow_pea" viewBox="0 0 40 40">
+        <path d="M18 35 V24" stroke="#0284C7" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="18" cy="35" rx="9" ry="3.5" fill="#38BDF8" stroke="#24160A" stroke-width="2"/>
+        <polygon points="7,12 2,16 9,19" fill="#BAE6FD" stroke="#24160A" stroke-width="1.8"/>
+        <circle cx="17" cy="16" r="10" fill="#7DD3FC" stroke="#24160A" stroke-width="2.2"/>
+        <rect x="23" y="10" width="11" height="11" rx="4" fill="#7DD3FC" stroke="#24160A" stroke-width="2.2"/>
+        <ellipse cx="33" cy="15.5" rx="2.3" ry="4.2" fill="#0C4A6E"/>
+        <circle cx="20" cy="13.5" r="2.2" fill="#24160A"/>
+      </symbol>
+
+      <symbol id="ico-chomper" viewBox="0 0 40 40">
+        <path d="M17 35 V24" stroke="#15803D" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="19" cy="17" r="11" fill="#9333EA" stroke="#24160A" stroke-width="2.2"/>
+        <polygon points="20,17 34,9 34,25" fill="#7F1D1D" stroke="#24160A" stroke-width="2"/>
+        <polygon points="27,13 33,15 27,17" fill="#FFF"/>
+        <polygon points="27,18 33,20 27,22" fill="#FFF"/>
+      </symbol>
+
+      <symbol id="ico-repeater" viewBox="0 0 40 40">
+        <path d="M18 35 V24" stroke="#15803D" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="18" cy="35" rx="9" ry="3.5" fill="#16A34A" stroke="#24160A" stroke-width="2"/>
+        <circle cx="17" cy="16" r="10" fill="#22C55E" stroke="#24160A" stroke-width="2.2"/>
+        <rect x="23" y="10" width="11" height="11" rx="4" fill="#22C55E" stroke="#24160A" stroke-width="2.2"/>
+        <ellipse cx="33" cy="15.5" rx="2.3" ry="4.2" fill="#14532D"/>
+        <circle cx="20" cy="14" r="2.1" fill="#24160A"/>
+        <line x1="15" y1="9" x2="24" y2="11.5" stroke="#24160A" stroke-width="2.6"/>
+      </symbol>
+
+      <symbol id="ico-jalapeno" viewBox="0 0 40 40">
+        <rect x="17" y="4" width="6" height="7" rx="2" fill="#16A34A" stroke="#24160A" stroke-width="2"/>
+        <path d="M12 12 Q20 8 28 12 Q30 28 21 36 Q10 30 12 12 Z" fill="#EF4444" stroke="#24160A" stroke-width="2.3"/>
+        <circle cx="17" cy="19" r="2.2" fill="#FEF08A" stroke="#24160A" stroke-width="1.3"/>
+        <circle cx="23" cy="19" r="2.2" fill="#FEF08A" stroke="#24160A" stroke-width="1.3"/>
+      </symbol>
+
+      <symbol id="ico-threepeater" viewBox="0 0 40 40">
+        <path d="M18 36 V22" stroke="#15803D" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="15" cy="11" r="6.5" fill="#4ADE80" stroke="#24160A" stroke-width="2"/>
+        <circle cx="26" cy="19" r="7" fill="#4ADE80" stroke="#24160A" stroke-width="2"/>
+        <circle cx="15" cy="26" r="6.5" fill="#4ADE80" stroke="#24160A" stroke-width="2"/>
+      </symbol>
+
+      <symbol id="ico-shovel" viewBox="0 0 32 32">
+        <line x1="7" y1="25" x2="18" y2="14" stroke="#92400E" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M16 12 L24 5 L27 8 L20 16 Z" fill="#CBD5E1" stroke="#24160A" stroke-width="2" stroke-linejoin="round"/>
+      </symbol>
+
+      <symbol id="ico-sound-on" viewBox="0 0 28 28">
+        <path d="M5 11 H10 L16 6 V22 L10 17 H5 Z" fill="#FEF3C7" stroke="#24160A" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M19.5 10 C21.5 12 21.5 16 19.5 18" fill="none" stroke="#FEF3C7" stroke-width="2.3" stroke-linecap="round"/>
+      </symbol>
+
+      <symbol id="ico-sound-off" viewBox="0 0 28 28">
+        <path d="M5 11 H10 L16 6 V22 L10 17 H5 Z" fill="#D6C2AA" stroke="#24160A" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M19.5 10.5 L25 17.5 M25 10.5 L19.5 17.5" stroke="#FCA5A5" stroke-width="2.4" stroke-linecap="round"/>
+      </symbol>
+
+      <symbol id="ico-pause" viewBox="0 0 28 28">
+        <rect x="7" y="6" width="5" height="16" rx="2" fill="#FEF3C7" stroke="#24160A" stroke-width="2"/>
+        <rect x="16" y="6" width="5" height="16" rx="2" fill="#FEF3C7" stroke="#24160A" stroke-width="2"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Portrait Orientation Gentle Rotation Prompt (auto-hides in landscape!) -->
+  <div class="rotate-guard" id="rotate-guard" aria-label="横屏游玩提示">
+    <div class="rotate-card">
+      <img src="./assets/art/pvz_family_cover.jpg" alt="植物大战僵尸全家福封面" class="rotate-cover" />
+      <h2>请把手机横过来玩 ↻</h2>
+      <p>横屏 5×9 经典草坪操作最爽！旋转手机自动进入花园（若开启了竖屏锁定，请先在控制中心关闭）。</p>
+      <button type="button" class="btn-wood btn-ghost btn-sm" id="btn-bypass-rotate">
+        暂时先在竖屏看看
+      </button>
+    </div>
+  </div>
+
+  <div id="app" class="app-shell">
+    <!-- Top Wooden Seed Bank & Wave HUD Bar -->
+    <header class="seed-hud" id="seed-hud" aria-label="植物卡槽与状态栏">
+      <div class="sun-bank" aria-label="当前阳光">
+        <svg class="sun-svg" aria-hidden="true"><use href="#ico-sun"/></svg>
+        <strong id="hud-sun">50</strong>
+      </div>
+
+      <div class="seed-bar" id="seed-bar" role="list" aria-label="植物卡片"></div>
+
+      <div class="hud-right">
+        <button type="button" class="tool-btn shovel-btn" id="btn-shovel" aria-label="铲子挖除植物">
+          <svg aria-hidden="true"><use href="#ico-shovel"/></svg>
+          <span>铲子</span>
+        </button>
+
+        <button type="button" class="tool-btn speed-btn" id="btn-speed" aria-label="切换游戏倍速">
+          <strong id="hud-speed">1×</strong>
+        </button>
+
+        <div class="wave-box" aria-label="关卡进度">
+          <span class="wave-label" id="hud-stage">1-1</span>
+          <div class="wave-track">
+            <div class="wave-fill" id="hud-wave-fill"></div>
+          </div>
+        </div>
+
+        <button type="button" class="icon-btn" id="btn-sound" aria-label="开关音效">
+          <svg id="icon-sound-svg" aria-hidden="true"><use href="#ico-sound-on"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-pause" aria-label="暂停游戏">
+          <svg aria-hidden="true"><use href="#ico-pause"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 5x9 Landscape Lawn Canvas -->
+    <main class="lawn-stage" id="lawn-stage">
+      <canvas id="game-canvas" aria-label="植物大战僵尸草坪画布"></canvas>
+    </main>
+
+    <!-- Title Screen Overlay (2-Column Landscape Postcard Layout) -->
+    <section class="overlay overlay-title" id="screen-title" aria-label="开始菜单">
+      <div class="title-layout">
+        <div class="cover-postcard">
+          <img src="./assets/art/pvz_family_cover.jpg" alt="全家与植物守卫花园封面" />
+          <span class="postcard-ribbon">做给你的专属花园 · 零广告 ♥</span>
+        </div>
+
+        <div class="title-panel">
+          <h1>植物大战僵尸</h1>
+          <p class="title-sub">经典 5×9 草坪 · 10 关冒险 + 无尽生存</p>
+
+          <div class="level-strip" id="level-strip" aria-label="选择冒险关卡"></div>
+
+          <div class="title-btns">
+            <button type="button" class="btn-wood btn-green" id="btn-start-adventure">
+              开始第 1 关
+            </button>
+            <button type="button" class="btn-wood btn-gold" id="btn-start-endless">
+              无尽生存（全 10 植物）
+            </button>
+          </div>
+
+          <p class="endless-best hidden" id="title-endless-best">
+            无尽模式最高纪录：守住 <strong id="rec-endless">0</strong> 波
+          </p>
+
+          <aside class="ios-tip hidden" id="ios-install-tip">
+            <span>点 Safari 底部「分享」→「添加到主屏幕」，即可全屏离线游玩！</span>
+            <button type="button" class="ios-tip-x" id="btn-dismiss-tip" aria-label="关闭提示">×</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seed Picker Overlay (Levels 8-10 & Endless when >8 plants unlocked) -->
+    <section class="overlay hidden" id="screen-seed-select" aria-label="战前选卡">
+      <div class="wood-dialog seed-dialog">
+        <header class="seed-dialog-head">
+          <div>
+            <h2>挑选出战植物（<span id="seed-count">8</span>/8）</h2>
+            <p id="seed-preview-desc">已为你默认配好推荐阵容，点击卡片可自由替换！</p>
+          </div>
+          <button type="button" class="btn-wood btn-green btn-compact" id="btn-confirm-seeds">
+            开始战斗！
+          </button>
+        </header>
+        <div class="seed-picker-grid" id="seed-picker-grid" role="list"></div>
+      </div>
+    </section>
+
+    <!-- Boyfriend "Crazy Dave" Pre-Level Intro Dialog -->
+    <section class="overlay hidden" id="screen-dave" aria-label="男朋友戴夫提示">
+      <div class="wood-dialog dave-dialog">
+        <img
+          src="./assets/art/boyfriend_dave.jpg"
+          alt="戴锅男朋友戴夫"
+          class="dave-avatar"
+        />
+        <div class="dave-body">
+          <span class="dave-badge" id="dave-stage-badge">第 1 关 · 阳光前院</span>
+          <h2>男朋友戴夫说：</h2>
+          <p class="dave-text" id="dave-text"></p>
+          <button type="button" class="btn-wood btn-green" id="btn-dave-go">
+            收到，开始防守！
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Victory & Plant Unlock Polaroid Modal -->
+    <section class="overlay hidden" id="screen-victory" aria-label="通关庆祝">
+      <div class="wood-dialog result-dialog">
+        <figure class="polaroid-card">
+          <img id="vic-art" src="./assets/art/pvz_pets_charge.jpg" alt="过关纪念插画" />
+          <figcaption id="vic-caption">全家猫狗一起给你鼓掌 ♥</figcaption>
+        </figure>
+        <div class="result-body">
+          <span class="clear-pill">守住啦 ♥</span>
+          <h2 id="vic-title">第 1 关 过关！</h2>
+
+          <div class="unlock-box hidden" id="vic-unlock-box">
+            <svg class="unlock-svg" id="vic-unlock-svg" aria-hidden="true"><use href="#ico-cherry_bomb"/></svg>
+            <div>
+              <strong id="vic-unlock-name">解锁新植物：樱桃炸弹</strong>
+              <p id="vic-unlock-tip"></p>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button type="button" class="btn-wood btn-green" id="btn-next-level">
+              下一关 →
+            </button>
+            <button type="button" class="btn-wood btn-ghost" id="btn-vic-home">
+              返回主页
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Over Comfort Modal -->
+    <section class="overlay hidden" id="screen-gameover" aria-label="防线失守">
+      <div class="wood-dialog result-dialog">
+        <figure class="polaroid-card">
+          <img src="./assets/art/pets_meme.jpg" alt="猫狗贴贴安慰图" />
+          <figcaption id="go-caption">狗子和猫主子已经贴贴安慰你啦，再来一局！</figcaption>
+        </figure>
+        <div class="result-body">
+          <h2 id="go-title">僵尸溜进门啦！</h2>
+          <p class="modal-note" id="go-summary">没事宝宝，调整一下防线肯定稳过！</p>
+          <div class="result-actions">
+            <button type="button" class="btn-wood btn-gold" id="btn-retry">
+              再试一次
+            </button>
+            <button type="button" class="btn-wood btn-ghost" id="btn-go-home">
+              返回主页
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pause Modal -->
+    <section class="overlay hidden" id="screen-pause" aria-label="暂停菜单">
+      <div class="wood-dialog pause-dialog">
+        <h2>游戏已暂停</h2>
+        <p class="modal-note" id="pause-info">第 1 关 · 阳光前院</p>
+        <div class="pause-actions">
+          <button type="button" class="btn-wood btn-green" id="btn-resume">继续防守</button>
+          <button type="button" class="btn-wood btn-gold" id="btn-restart">重新本关</button>
+          <button type="button" class="btn-wood btn-ghost" id="btn-pause-home">返回主页</button>
+          <button type="button" class="btn-reset-link" id="btn-reset-progress">重置本机通关记录</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

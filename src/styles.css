@@ -1,0 +1,824 @@
+/* Plants vs Zombies — Landscape iOS PWA Garden Theme */
+
+:root {
+  --ink: #24160a;
+  --wood-dark: #43230f;
+  --wood-mid: #6b3b1c;
+  --wood-light: #8e5329;
+  --cream: #fff9eb;
+  --parchment: #fdf4e1;
+  --sun: #fde047;
+  --green-btn: #22c55e;
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #3a7426;
+  color: var(--cream);
+  font-family:
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "SF Pro Rounded",
+    "Arial Rounded MT Bold",
+    -apple-system,
+    sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.svg-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==================== Portrait Orientation Prompt ==================== */
+
+.rotate-guard {
+  display: none;
+}
+
+@media (orientation: portrait) and (max-width: 760px) {
+  body:not(.allow-portrait) .rotate-guard {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--safe-t) + 20px) 20px calc(var(--safe-b) + 20px);
+    background: linear-gradient(180deg, #3c7b27 0%, #264f18 100%);
+  }
+}
+
+.rotate-card {
+  width: 100%;
+  max-width: 340px;
+  padding: 18px;
+  border-radius: 18px;
+  border: 3px solid var(--ink);
+  background: linear-gradient(180deg, #7c441f 0%, #532a10 100%);
+  text-align: center;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
+}
+
+.rotate-cover {
+  width: 100%;
+  border-radius: 12px;
+  border: 2.5px solid var(--ink);
+  display: block;
+  margin-bottom: 12px;
+}
+
+.rotate-card h2 {
+  margin: 0;
+  font-size: 22px;
+  color: var(--sun);
+}
+
+.rotate-card p {
+  margin: 8px 0 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #fef3c7;
+}
+
+/* ==================== Main Landscape Shell ==================== */
+
+.app-shell {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #4b8b32;
+}
+
+/* ==================== Top Wooden Seed Bank HUD ==================== */
+
+.seed-hud {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: max(4px, var(--safe-t)) max(8px, var(--safe-r)) 4px max(8px, var(--safe-l));
+  background: linear-gradient(180deg, #864a22 0%, #5f3114 68%, #47220c 100%);
+  border-bottom: 3px solid var(--ink);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 224, 165, 0.25),
+    0 3px 8px rgba(0, 0, 0, 0.4);
+  z-index: 10;
+}
+
+.sun-bank {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 54px;
+  height: 50px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  background: #fdf4e1;
+  border: 2.5px solid var(--ink);
+  color: var(--ink);
+}
+
+.sun-svg {
+  width: 24px;
+  height: 24px;
+}
+
+.sun-bank strong {
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.seed-bar {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.seed-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.seed-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: 56px;
+  height: 50px;
+  padding: 2px;
+  border-radius: 9px;
+  border: 2.5px solid var(--ink);
+  background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  overflow: hidden;
+  touch-action: manipulation;
+  transition: transform 0.08s ease;
+}
+
+.seed-card:active:not(.is-disabled) {
+  transform: scale(0.95);
+}
+
+.seed-card.is-selected {
+  border-color: var(--sun);
+  box-shadow: 0 0 0 2px var(--sun);
+  background: linear-gradient(180deg, #fef9c3 0%, #fde047 100%);
+}
+
+.seed-card.is-disabled {
+  filter: saturate(0.35) brightness(0.75);
+}
+
+.seed-card svg {
+  width: 28px;
+  height: 28px;
+}
+
+.seed-cost {
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.seed-cd-veil {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 0%;
+  background: rgba(20, 12, 4, 0.62);
+  pointer-events: none;
+}
+
+.hud-right {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tool-btn {
+  height: 44px;
+  padding: 0 8px;
+  border-radius: 10px;
+  border: 2.5px solid var(--ink);
+  background: linear-gradient(180deg, #b56c35 0%, #7d431b 100%);
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.tool-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.shovel-btn.is-active {
+  background: linear-gradient(180deg, #f87171 0%, #dc2626 100%);
+  border-color: var(--sun);
+}
+
+.speed-btn {
+  min-width: 40px;
+  justify-content: center;
+}
+
+.speed-btn.is-fast {
+  background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+  color: var(--ink);
+}
+
+.wave-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 7px;
+  border-radius: 9px;
+  background: rgba(30, 14, 5, 0.55);
+  border: 1.5px solid rgba(253, 224, 71, 0.45);
+  min-width: 68px;
+}
+
+.wave-label {
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--sun);
+  white-space: nowrap;
+}
+
+.wave-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.wave-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #4ade80, #fde047);
+  transition: width 0.25s ease;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 9px;
+  border: 2px solid var(--ink);
+  background: linear-gradient(180deg, #9a5728 0%, #6d3716 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.icon-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* ==================== Lawn Canvas Stage ==================== */
+
+.lawn-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  touch-action: none;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* ==================== Overlays & Wooden Dialogs ==================== */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(10px, var(--safe-t)) max(14px, var(--safe-r)) max(10px, var(--safe-b)) max(14px, var(--safe-l));
+  background: rgba(16, 28, 10, 0.72);
+  overflow-y: auto;
+  z-index: 20;
+}
+
+.overlay-title {
+  background: radial-gradient(circle at 50% 45%, rgba(34, 68, 22, 0.65), rgba(14, 28, 10, 0.88));
+}
+
+.title-layout {
+  width: 100%;
+  max-width: 780px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 3px solid var(--ink);
+  background: linear-gradient(180deg, #7e4520 0%, #532a10 100%);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+.cover-postcard {
+  flex: 1.08 1 0;
+  padding: 6px 6px 8px;
+  border-radius: 14px;
+  background: #fffdf6;
+  border: 2.5px solid var(--ink);
+  transform: rotate(-1deg);
+  text-align: center;
+}
+
+.cover-postcard img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+.postcard-ribbon {
+  display: block;
+  margin-top: 5px;
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #be123c;
+}
+
+.title-panel {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title-panel h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--sun);
+  text-shadow: 0 3px 0 var(--ink);
+}
+
+.title-sub {
+  margin: -4px 0 0;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fde68a;
+}
+
+.level-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+
+.lv-chip {
+  height: 30px;
+  border-radius: 8px;
+  border: 2px solid var(--ink);
+  background: rgba(34, 16, 6, 0.55);
+  color: #fde68a;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.lv-chip.is-active {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+.lv-chip:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.title-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.endless-best {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  color: #bbf7d0;
+}
+
+.ios-tip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: var(--parchment);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.ios-tip-x {
+  border: none;
+  background: #e7cfa3;
+  color: var(--ink);
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+/* ==================== Tactile Buttons ==================== */
+
+.btn-wood {
+  flex: 1 1 0;
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 2.5px solid var(--ink);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 900;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.08s ease;
+}
+
+.btn-wood:active {
+  transform: scale(0.97);
+}
+
+.btn-green {
+  background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+  color: #052e16;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5);
+}
+
+.btn-gold {
+  background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+  color: var(--ink);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.6);
+}
+
+.btn-ghost {
+  background: rgba(34, 14, 5, 0.55);
+  color: #fde68a;
+  border-color: rgba(253, 224, 71, 0.55);
+}
+
+.btn-compact {
+  flex: 0 0 auto;
+  min-width: 126px;
+}
+
+.btn-sm {
+  min-height: 36px;
+  font-size: 13px;
+}
+
+/* ==================== Dialog Modals (Dave / Seed Picker / Result / Pause) ==================== */
+
+.wood-dialog {
+  width: 100%;
+  max-width: 660px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 3px solid var(--ink);
+  background: linear-gradient(180deg, #7e4520 0%, #542b10 100%);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.58);
+}
+
+/* Seed Picker */
+.seed-dialog {
+  max-width: 720px;
+}
+
+.seed-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.seed-dialog-head h2 {
+  margin: 0;
+  font-size: 19px;
+  color: var(--sun);
+}
+
+.seed-dialog-head p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fef3c7;
+}
+
+.seed-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.pick-card {
+  padding: 7px 6px;
+  border-radius: 12px;
+  border: 2.5px solid var(--ink);
+  background: var(--parchment);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.pick-card.is-picked {
+  background: #fef08a;
+  border-color: #16a34a;
+  box-shadow: 0 0 0 2px #4ade80;
+}
+
+.pick-card svg {
+  width: 34px;
+  height: 34px;
+}
+
+.pick-card strong {
+  font-size: 12px;
+}
+
+.pick-card span {
+  font-size: 11px;
+  font-weight: 900;
+  color: #b45309;
+}
+
+/* Boyfriend Dave Intro */
+.dave-dialog {
+  max-width: 580px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.dave-avatar {
+  width: 146px;
+  height: 146px;
+  flex: 0 0 146px;
+  border-radius: 16px;
+  border: 3px solid var(--sun);
+  object-fit: cover;
+  background: #fdf4e1;
+}
+
+.dave-body {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.dave-badge,
+.clear-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fde047;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  font-size: 11.5px;
+  font-weight: 900;
+}
+
+.dave-body h2 {
+  margin: 6px 0 4px;
+  font-size: 19px;
+  color: var(--sun);
+}
+
+.dave-text {
+  margin: 0 0 12px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: var(--parchment);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.48;
+}
+
+/* Victory & Game Over Polaroid Result Dialog */
+.result-dialog {
+  max-width: 620px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.polaroid-card {
+  flex: 0 0 190px;
+  margin: 0;
+  padding: 6px 6px 8px;
+  border-radius: 14px;
+  background: #fffdf7;
+  border: 2.5px solid var(--ink);
+  color: var(--ink);
+  text-align: center;
+  transform: rotate(-1.4deg);
+}
+
+.polaroid-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+.polaroid-card figcaption {
+  margin-top: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #5c2810;
+}
+
+.result-body {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.result-body h2 {
+  margin: 6px 0 8px;
+  font-size: 22px;
+  color: var(--sun);
+}
+
+.unlock-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: var(--parchment);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+}
+
+.unlock-svg {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+}
+
+.unlock-box strong {
+  display: block;
+  font-size: 13.5px;
+  color: #15803d;
+}
+
+.unlock-box p {
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.result-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.modal-note {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #fef3c7;
+}
+
+/* Pause */
+.pause-dialog {
+  max-width: 340px;
+  text-align: center;
+}
+
+.pause-dialog h2 {
+  margin: 0 0 6px;
+  color: var(--sun);
+}
+
+.pause-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-reset-link {
+  padding: 5px;
+  border: none;
+  background: transparent;
+  color: #f4c89b;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.btn-reset-link.confirming {
+  color: #fca5a5;
+  font-weight: 900;
+}
+
+@media (max-height: 390px) {
+  .seed-card {
+    width: 50px;
+    height: 44px;
+  }
+  .seed-card svg {
+    width: 24px;
+    height: 24px;
+  }
+  .sun-bank {
+    height: 44px;
+    min-width: 48px;
+  }
+  .tool-btn {
+    height: 40px;
+  }
+  .dave-avatar {
+    width: 118px;
+    height: 118px;
+    flex-basis: 118px;
+  }
+  .polaroid-card {
+    flex-basis: 158px;
+  }
+}
